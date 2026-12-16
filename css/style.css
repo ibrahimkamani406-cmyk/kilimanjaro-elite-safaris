@@ -479,3 +479,87 @@ body {
         opacity: 0.9;
     }
 }
+/* ---------- PRELOADER ---------- */
+.preloader {
+  position: fixed;
+  inset: 0;
+  background: #0f2616;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.preloader-inner h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  color: #fff;
+  margin-bottom: 26px;
+}
+.preloader-inner h2 span { color: var(--gold); }
+.preloader-bar {
+  width: min(280px, 70vw);
+  height: 3px;
+  background: rgba(255, 255, 255, 0.15);
+  margin: 0 auto 14px;
+  overflow: hidden;
+  border-radius: 3px;
+}
+.preloader-bar span {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background: var(--gold);
+}
+#preloaderPercent {
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-size: 0.85rem;
+}
+
+/* ---------- SCROLL PROGRESS ---------- */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gold), var(--orange));
+  transform: scaleX(0);
+  transform-origin: left;
+  z-index: 2000;
+}
+
+/* ---------- CUSTOM CURSOR ---------- */
+.cursor-dot, .cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 100000;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+}
+.cursor-dot { width: 8px; height: 8px; background: var(--gold); }
+.cursor-ring {
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--gold);
+  transition: width 0.3s, height 0.3s, background 0.3s;
+}
+.cursor-ring.hovering {
+  width: 70px;
+  height: 70px;
+  background: rgba(212, 162, 76, 0.15);
+}
+@media (hover: none) {
+  .cursor-dot, .cursor-ring { display: none; }
+}
+
+/* ---------- ACTIVE MENU LINK ---------- */
+.nav-links a.active { color: var(--gold); }
+
+/* ---------- SMOOTH SCROLL (Lenis) ---------- */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
