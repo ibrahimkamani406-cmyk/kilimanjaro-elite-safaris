@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ibrahimkamani406-cmyk.github.io/kilimanjaro-elite-safaris/sitemap.xml
